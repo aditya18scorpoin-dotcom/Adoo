@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adoo.com | Professional Web Maker</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --purple: #6a1b9a;
+            --cyan: #00e5ff;
+            --blue: #2979ff;
+            --light-red: #ff8a80;
+            --light-green: #b9f6ca;
+            --dark: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { overflow: hidden; background: #000; color: white; }
+
+        /* Navigation Arrows and Dots (Image 2) */
+        .nav-controls {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 100;
+            gap: 20px;
+        }
+        .nav-arrow {
+            font-size: 2rem;
+            cursor: pointer;
+            color: rgba(255,255,255,0.5);
+            transition: 0.3s;
+        }
+        .nav-arrow:hover { color: var(--cyan); }
+        .dot-container { display: flex; flex-direction: column; gap: 12px; }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .dot.active { background: white; transform: scale(1.3); }
+
+        /* Page Layouts */
+        .page {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            padding: 40px;
+            position: absolute;
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        /* Top Header Info */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            position: absolute;
+            top: 20px;
+            left: 0;
+            padding: 0 40px;
+            z-index: 10;
+        }
+        .brand { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.5rem; letter-spacing: 2px; }
+        .creator-info { font-size: 0.8rem; opacity: 0.8; }
+        .top-icons { display: flex; gap: 20px; align-items: center; }
+        .profile-pfp { width: 40px; height: 40px; border-radius: 50%; background: #ddd; cursor: pointer; border: 2px solid white; object-fit: cover; }
+
+        /* HOME PAGE DESIGN */
+        #page1 { background: linear-gradient(135deg, var(--purple), var(--cyan), var(--blue)); }
+        .welcome-text { 
+            font-family: 'Montserrat', sans-serif; 
+            font-weight: 900; 
+            font-size: 6rem; 
+            text-transform: uppercase;
+            margin-top: 100px;
+            line-height: 0.9;
+        }
+        .calligraphy { font-family: 'Great Vibes', cursive; font-size: 3rem; color: #fff; margin-bottom: 20px; }
+        .start-btn {
+            background: transparent;
+            border: 3px solid white;
+            padding: 15px 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: 0.3s;
+            width: fit-content;
+        }
+        .start-btn:hover { background: white; color: var(--purple); }
+
+        /* ADOBOT */
+        .adobot-container {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 200;
+        }
+        .adobot-btn {
+            background: white;
+            color: var(--purple);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .chat-box {
+            display: none;
+            width: 300px;
+            height: 400px;
+            background: white;
+            color: black;
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            border-radius: 15px;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .chat-header { background: var(--purple); color: white; padding: 10px; font-weight: bold; }
+        .chat-messages { flex: 1; padding: 10px; overflow-y: auto; font-size: 0.9rem; }
+        .chat-input { display: flex; border-top: 1px solid #ddd; }
+        .chat-input input { flex: 1; border: none; padding: 10px; outline: none; }
+
+        /* OTHER PAGES */
+        #page2 { background: linear-gradient(45deg, var(--light-red), var(--light-green), var(--blue)); }
+        #page3 { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: black;}
+        #page4 { background: linear-gradient(135deg, var(--purple), var(--cyan)); }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 80px;
+        }
+        .creation-card {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* MODALS */
+        .modal {
+            position: fixed;
+            top:0; left:0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            color: black;
+            padding: 40px;
+            border-radius: 20px;
+            width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        input, select { padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+        .action-btn { background: var(--purple); color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Overlay Elements -->
+    <div class="header-top">
+        <div class="brand">ADOO.COM</div>
+        <div class="creator-info">Created by Adi</div>
+        <div class="top-icons">
+            <i class="fa-solid fa-gear" style="cursor:pointer; font-size: 1.5rem;" onclick="goToPage(3)"></i>
+            <img src="https://via.placeholder.com/40" class="profile-pfp" id="userPfp" onclick="openPfpModal()">
+        </div>
+    </div>
+
+    <!-- Navigation (Image 2 Style) -->
+    <div class="nav-controls">
+        <div class="nav-arrow" onclick="prevPage()"><i class="fa-solid fa-chevron-up"></i></div>
+        <div class="dot-container">
+            <div class="dot active" onclick="goToPage(1)"></div>
+            <div class="dot" onclick="goToPage(2)"></div>
+            <div class="dot" onclick="goToPage(3)"></div>
+            <div class="dot" onclick="goToPage(4)"></div>
+        </div>
+        <div class="nav-arrow" onclick="nextPage()"><i class="fa-solid fa-chevron-down"></i></div>
+    </div>
+
+    <!-- Page 1: Home -->
+    <section id="page1" class="page">
+        <h1 class="welcome-text">WELCOME</h1>
+        <p class="calligraphy">free web making</p>
+        <button class="start-btn" onclick="startMaking()">START MAKING</button>
+        
+        <div style="margin-top: 50px; display: flex; gap: 20px;">
+            <div style="width: 200px; height: 120px; border: 2px solid white; border-radius: 10px; background: rgba(255,255,255,0.1); padding: 10px; font-size: 0.7rem;">Step 1: Sign up & Pick a Name</div>
+            <div style="width: 200px; height: 120px; border: 2px solid white; border-radius: 10px; background: rgba(255,255,255,0.1); padding: 10px; font-size: 0.7rem;">Step 2: Customise with AdoBot</div>
+            <div style="width: 200px; height: 120px; border: 2px solid white; border-radius: 10px; background: rgba(255,255,255,0.1); padding: 10px; font-size: 0.7rem;">Step 3: Launch your HTTP Link</div>
+        </div>
+    </section>
+
+    <!-- Page 2: Creations -->
+    <section id="page2" class="page" style="transform: translateY(100%);">
+        <h2 class="brand" style="margin-top: 50px;">YOUR CREATIONS</h2>
+        <div class="content-grid" id="creationsList">
+            <p>You haven't made any websites yet. Start one on the home page!</p>
+        </div>
+    </section>
+
+    <!-- Page 3: Settings -->
+    <section id="page3" class="page" style="transform: translateY(200%);">
+        <h2 class="brand" style="margin-top: 50px;">SETTINGS</h2>
+        <div style="margin-top: 30px; background: rgba(255,255,255,0.5); padding: 30px; border-radius: 20px;">
+            <div id="userInfoDisplay">Not signed in</div>
+            <hr style="margin: 20px 0;">
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <button onclick="goToPage(1)">1. Creation Page</button>
+                <button onclick="goToPage(2)">2. Saved Creations</button>
+                <button onclick="goToPage(3)">3. Detailed Settings</button>
+                <button onclick="goToPage(4)">4. Guide & Rules</button>
+                <button onclick="toggleBot()" style="background: var(--purple); color: white; border:none; padding: 10px;">Help (AdoBot)</button>
+                <button onclick="logout()" style="background: red; color: white; border:none; padding: 10px;">Logout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 4: Guide -->
+    <section id="page4" class="page" style="transform: translateY(300%);">
+        <h2 class="brand" style="margin-top: 50px;">RULES & GUIDE</h2>
+        <div style="margin-top: 30px; max-width: 600px; line-height: 1.8;">
+            <h3>How to create a website:</h3>
+            <ol>
+                <li>Click "Start Making" on the Home page.</li>
+                <li>Fill in your website's purpose and name.</li>
+                <li>Adoo.com will generate a unique link for you.</li>
+                <li>Access all your sites in the "Saved Page".</li>
+            </ol>
+            <br>
+            <h3>Rules:</h3>
+            <p>- No spam content. <br>- Keep it professional. <br>- Use AdoBot for technical support.</p>
+        </div>
+    </section>
+
+    <!-- Adobot Interface -->
+    <div class="adobot-container">
+        <div class="chat-box" id="adoChat">
+            <div class="chat-header">ADOBOT AI Assistant</div>
+            <div class="chat-messages" id="chatMsgs">
+                <div>Hello! I'm AdoBot. Ask me anything about creating your web!</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="botInput" placeholder="Type a message...">
+                <button onclick="askBot()" style="padding: 10px;">Send</button>
+            </div>
+        </div>
+        <div class="adobot-btn" onclick="toggleBot()">ASK ADOBOT <i class="fa-solid fa-robot"></i></div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h2 id="authTitle">Sign Up to Adoo</h2>
+            <input type="email" id="userEmail" placeholder="Email Address">
+            <input type="password" id="userPass" placeholder="Set Password">
+            <button class="action-btn" onclick="completeAuth()">Sign Up</button>
+            <p style="text-align: center; font-size: 0.8rem;">Or continue with</p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button onclick="socialLogin('Google')" style="background: #db4437; color: white; padding: 5px 10px;">Google</button>
+                <button onclick="socialLogin('Facebook')" style="background: #4267B2; color: white; padding: 5px 10px;">Facebook</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Website Creation Modal -->
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <h2>New Website</h2>
+            <input type="text" id="siteName" placeholder="Name of website">
+            <input type="text" id="siteReason" placeholder="Reason (e.g. Portfolio, Shop)">
+            <button class="action-btn" onclick="finishCreation()">Generate Website</button>
+        </div>
+    </div>
+
+    <!-- PFP Modal -->
+    <div id="pfpModal" class="modal">
+        <div class="modal-content">
+            <h2>Select Profile Picture</h2>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="profile-pfp" onclick="setPfp(this.src)">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka" class="profile-pfp" onclick="setPfp(this.src)">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Buddy" class="profile-pfp" onclick="setPfp(this.src)">
+            </div>
+            <hr>
+            <p>Upload from Gallery:</p>
+            <input type="file" id="pfpInput" onchange="uploadPfp()">
+            <button class="action-btn" onclick="document.getElementById('pfpModal').style.display='none'">Close</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        let currentUser = JSON.parse(localStorage.getItem('adooUser')) || null;
+        let creations = JSON.parse(localStorage.getItem('adooCreations')) || [];
+
+        // --- Navigation Logic ---
+        function goToPage(pageNum) {
+            currentPage = pageNum;
+            document.querySelectorAll('.page').forEach((p, index) => {
+                p.style.transform = `translateY(${(index + 1 - pageNum) * 100}%)`;
+            });
+            document.querySelectorAll('.dot').forEach((d, index) => {
+                d.classList.toggle('active', index + 1 === pageNum);
+            });
+            updateSettingsDisplay();
+        }
+
+        function nextPage() { if(currentPage < 4) goToPage(currentPage + 1); }
+        function prevPage() { if(currentPage > 1) goToPage(currentPage - 1); }
+
+        // --- Auth Logic ---
+        function startMaking() {
+            if(!currentUser) {
+                document.getElementById('authModal').style.display = 'flex';
+            } else {
+                document.getElementById('createModal').style.display = 'flex';
+            }
+        }
+
+        function completeAuth() {
+            const email = document.getElementById('userEmail').value;
+            const pass = document.getElementById('userPass').value;
+            if(email && pass) {
+                currentUser = { email, pass, pfp: 'https://via.placeholder.com/40' };
+                localStorage.setItem('adooUser', JSON.stringify(currentUser));
+                document.getElementById('authModal').style.display = 'none';
+                startMaking();
+            }
+        }
+
+        function socialLogin(type) {
+            alert(`Connecting to ${type} API... For now, creating a mock account.`);
+            currentUser = { email: `${type.toLowerCase()}User@adoo.com`, pfp: 'https://via.placeholder.com/40' };
+            localStorage.setItem('adooUser', JSON.stringify(currentUser));
+            document.getElementById('authModal').style.display = 'none';
+            startMaking();
+        }
+
+        function logout() {
+            localStorage.removeItem('adooUser');
+            location.reload();
+        }
+
+        // --- Website Creation ---
+        function finishCreation() {
+            const name = document.getElementById('siteName').value;
+            const reason = document.getElementById('siteReason').value;
+            if(name) {
+                const id = Math.random().toString(36).substr(2, 9);
+                const newSite = { name, reason, id, link: `http://adoo.com/${name.toLowerCase()}` };
+                creations.push(newSite);
+                localStorage.setItem('adooCreations', JSON.stringify(creations));
+                document.getElementById('createModal').style.display = 'none';
+                alert(`Success! Your website is live at: ${newSite.link}`);
+                loadCreations();
+                goToPage(2);
+            }
+        }
+
+        function loadCreations() {
+            const list = document.getElementById('creationsList');
+            if(creations.length > 0) {
+                list.innerHTML = creations.map(s => `
+                    <div class="creation-card">
+                        <h3>${s.name}</h3>
+                        <p>${s.reason}</p>
+                        <a href="#" onclick="alert('Opening preview for ${s.name}')" style="color:var(--cyan)">${s.link}</a>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // --- Bot Logic ---
+        function toggleBot() {
+            const box = document.getElementById('adoChat');
+            box.style.display = box.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function askBot() {
+            const input = document.getElementById('botInput');
+            const msgs = document.getElementById('chatMsgs');
+            if(input.value) {
+                msgs.innerHTML += `<div style="text-align:right; margin: 10px 0;"><b>You:</b> ${input.value}</div>`;
+                let reply = "I'm not sure about that. Try asking how to build a site!";
+                const q = input.value.toLowerCase();
+                if(q.includes("hi") || q.includes("hello")) reply = "Hi there! I'm Adobot. Ready to build something great?";
+                if(q.includes("how")) reply = "Just click 'Start Making' and follow the steps!";
+                if(q.includes("link")) reply = "Once you finish, we give you a working http link!";
+                
+                setTimeout(() => {
+                    msgs.innerHTML += `<div style="margin: 10px 0;"><b>Adobot:</b> ${reply}</div>`;
+                    msgs.scrollTop = msgs.scrollHeight;
+                }, 500);
+                input.value = "";
+            }
+        }
+
+        // --- Profile Logic ---
+        function openPfpModal() { document.getElementById('pfpModal').style.display = 'flex'; }
+        
+        function setPfp(src) {
+            document.getElementById('userPfp').src = src;
+            if(currentUser) {
+                currentUser.pfp = src;
+                localStorage.setItem('adooUser', JSON.stringify(currentUser));
+            }
+            document.getElementById('pfpModal').style.display = 'none';
+        }
+
+        function uploadPfp() {
+            const file = document.getElementById('pfpInput').files[0];
+            const reader = new FileReader();
+            reader.onloadend = function() { setPfp(reader.result); }
+            if(file) reader.readAsDataURL(file);
+        }
+
+        function updateSettingsDisplay() {
+            const display = document.getElementById('userInfoDisplay');
+            if(currentUser) {
+                display.innerHTML = `<b>User:</b> ${currentUser.email}<br><b>Creations:</b> ${creations.length}`;
+                document.getElementById('userPfp').src = currentUser.pfp;
+            }
+        }
+
+        // Initial Load
+        window.onload = () => {
+            loadCreations();
+            updateSettingsDisplay();
+        };
+    </script>
+</body>
+      </html>
